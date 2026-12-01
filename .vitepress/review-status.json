@@ -103,6 +103,12 @@
       "status": "pending",
       "lastVerified": null,
       "nextReview": "2027-02-02"
+    },
+    "rust": {
+      "versionScope": "Rust 1.88+ / Edition 2024；示例以本机工具链编译验证，版本相关事实按页面标注",
+      "status": "pending",
+      "lastVerified": null,
+      "nextReview": "2027-03-01"
     }
   }
 }
