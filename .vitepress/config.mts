@@ -353,6 +353,36 @@ gtag('config', 'G-ZV6SVQFCWW');`],
             { text: '异步生态实践', link: '/rust/04-async/chapter-06-ecosystem' },
           ],
         },
+        {
+          text: '工程实践',
+          collapsed: true,
+          items: [
+            { text: '编译为什么慢', link: '/rust/05-engineering/chapter-01-compile-time' },
+            { text: '加速编译的可行手段', link: '/rust/05-engineering/chapter-02-speed-up' },
+            { text: '管理 target 目录与二进制体积', link: '/rust/05-engineering/chapter-03-disk-usage' },
+            { text: '调试 Rust', link: '/rust/05-engineering/chapter-04-debugging' },
+            { text: '测试工作流', link: '/rust/05-engineering/chapter-05-testing' },
+            { text: '读懂编译器错误', link: '/rust/05-engineering/chapter-06-compiler-errors' },
+          ],
+        },
+        {
+          text: '实战项目',
+          collapsed: true,
+          items: [
+            { text: '项目一：命令行搜索工具', link: '/rust/06-projects/chapter-01-cli-tool' },
+            { text: '项目二：同步 HTTP 服务', link: '/rust/06-projects/chapter-02-http-server' },
+            { text: '项目三：异步 HTTP 服务', link: '/rust/06-projects/chapter-03-async-server' },
+          ],
+        },
+        {
+          text: '参考手册',
+          collapsed: true,
+          items: [
+            { text: '标准库类型速查', link: '/rust/reference/std-types' },
+            { text: '常见编译错误索引', link: '/rust/reference/compiler-errors' },
+            { text: 'Cargo 配置参考', link: '/rust/reference/cargo-config' },
+          ],
+        },
       ],
       '/scenarios/': [
         {
