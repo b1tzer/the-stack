@@ -329,6 +329,30 @@ gtag('config', 'G-ZV6SVQFCWW');`],
             { text: '闭包与迭代器', link: '/rust/02-language-core/chapter-09-closures-iterators' },
           ],
         },
+        {
+          text: '类型与所有权深入',
+          collapsed: true,
+          items: [
+            { text: '生命周期', link: '/rust/03-types-ownership-deep/chapter-01-lifetimes' },
+            { text: '智能指针与内部可变性', link: '/rust/03-types-ownership-deep/chapter-02-smart-pointers' },
+            { text: 'Trait 对象与多态', link: '/rust/03-types-ownership-deep/chapter-03-trait-objects' },
+            { text: '线程并发', link: '/rust/03-types-ownership-deep/chapter-04-threads' },
+            { text: 'unsafe 与 FFI', link: '/rust/03-types-ownership-deep/chapter-05-unsafe-ffi' },
+            { text: '宏', link: '/rust/03-types-ownership-deep/chapter-06-macros' },
+          ],
+        },
+        {
+          text: '异步 Rust',
+          collapsed: true,
+          items: [
+            { text: 'Future 与 async/await', link: '/rust/04-async/chapter-01-future-model' },
+            { text: '跨 await 的 Send 约束', link: '/rust/04-async/chapter-02-send-across-await' },
+            { text: 'Pin 与自引用结构', link: '/rust/04-async/chapter-03-pin' },
+            { text: '取消安全', link: '/rust/04-async/chapter-04-cancellation' },
+            { text: 'Tokio 运行时', link: '/rust/04-async/chapter-05-tokio' },
+            { text: '异步生态实践', link: '/rust/04-async/chapter-06-ecosystem' },
+          ],
+        },
       ],
       '/scenarios/': [
         {
