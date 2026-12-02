@@ -8,6 +8,7 @@ const SIDEBAR_EXCLUSIONS = new Set([
   join(DOCS_DIR, 'index.md'),
   join(DOCS_DIR, '_snippets', 'depth-audit-2026-08-31.md'),
   join(DOCS_DIR, 'kafka', 'RESTRUCTURE-PLAN.md'),
+  join(DOCS_DIR, 'go', 'planning.md'),
 ])
 // 博客由 vitepress-blogs-theme 动态生成入口：首页按 frontmatter 列出 posts/**，
 // 作者页由文章元数据链入。它们不需要写进 nav/sidebar，也不参与正文互链统计。

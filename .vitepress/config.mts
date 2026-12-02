@@ -248,11 +248,12 @@ gtag('config', 'G-ZV6SVQFCWW');`],
     nav: [
       {
         text: '编程语言',
-        activeMatch: '^/(java|csharp|python|rust)/',
+        activeMatch: '^/(java|csharp|python|rust|go)/',
         items: [
           { text: 'Java', link: '/java/' },
           { text: 'C#', link: '/csharp/' },
           { text: 'Python', link: '/python/' },
+          { text: 'Go', link: '/go/' },
           { text: 'Rust', link: '/rust/' },
         ],
       },
@@ -381,6 +382,24 @@ gtag('config', 'G-ZV6SVQFCWW');`],
             { text: '标准库类型速查', link: '/rust/reference/std-types' },
             { text: '常见编译错误索引', link: '/rust/reference/compiler-errors' },
             { text: 'Cargo 配置参考', link: '/rust/reference/cargo-config' },
+          ],
+        },
+      ],
+      '/go/': [
+        {
+          text: 'Go 知识库',
+          link: '/go/',
+        },
+        {
+          text: '入门路径',
+          collapsed: false,
+          items: [
+            { text: '为什么学 Go', link: '/go/01-getting-started/chapter-01-why-go' },
+            { text: '安装与第一个程序', link: '/go/01-getting-started/chapter-02-installation' },
+            { text: '语法骨架', link: '/go/01-getting-started/chapter-03-language-basics' },
+            { text: '复合类型', link: '/go/01-getting-started/chapter-04-composite-types' },
+            { text: '函数与错误处理', link: '/go/01-getting-started/chapter-05-functions-errors' },
+            { text: '入门收尾项目：HTTP 状态检查工具', link: '/go/01-getting-started/chapter-06-first-cli' },
           ],
         },
       ],

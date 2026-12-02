@@ -1,0 +1,40 @@
+# Go 知识库
+
+这套内容面向已经会写程序、想学 Go 的开发者。它不解释什么是变量、循环或函数调用，而是直接回答两个问题：Go 的机制为什么这样设计，以及用 Go 写程序时你会卡在哪里。入门路径以任务驱动，页面里每一步都有可运行、可验证的代码和预期输出。
+
+本专题统一使用 **Go 1.22+**。文中涉及 Go 1.22 前后的语义差异时会显式标注版本；所有示例都是完整可运行的，直接按页面步骤执行即可。
+
+## 内容地图
+
+- **[01 入门路径](./01-getting-started/chapter-01-why-go.md)**：Go 要解决的问题与学习地图、环境安装与第一个程序、语法骨架、slice/map/struct、函数与错误处理，最后组装出一个完整的命令行工具。
+- **02 核心路径（规划中）**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel；共享变量与 sync 包；Context；模块与依赖管理；测试；标准库实战。
+- **03 进阶路径（规划中）**：GMP 调度器；垃圾回收与内存分配；内存模型；接口与反射的底层实现；性能剖析；设计哲学与惯用法。
+- **参考手册（规划中）**：常见陷阱速查、工具链速查。
+
+## 入口 A：按学习顺序读
+
+适合第一次接触 Go：
+
+1. 读[为什么学 Go](./01-getting-started/chapter-01-why-go.md)，确认这门语言和你的目标匹配，并了解整条学习路径。
+2. 按[安装与第一个程序](./01-getting-started/chapter-02-installation.md)装好工具链，跑通 Hello World。
+3. 沿[语法骨架](./01-getting-started/chapter-03-language-basics.md)与[复合类型](./01-getting-started/chapter-04-composite-types.md)读完，掌握组织数据的基本方式。
+4. 读[函数与错误处理](./01-getting-started/chapter-05-functions-errors.md)，从第一行代码起就按 Go 的约定处理错误。
+5. 用[入门收尾项目](./01-getting-started/chapter-06-first-cli.md)把前面的知识组装成一个完整工具。
+
+## 入口 B：按问题查找
+
+适合已经入门、被具体问题卡住的读者：
+
+| 你遇到的问题 | 先去的入口 |
+| :-- | :-- |
+| 不知道 Go 值不值得学、学习顺序怎么排 | [为什么学 Go](./01-getting-started/chapter-01-why-go.md) |
+| `go` 命令找不到、程序跑不起来 | [安装与第一个程序](./01-getting-started/chapter-02-installation.md) |
+| `:=` 和 `var` 分不清、类型转换总报错 | [语法骨架](./01-getting-started/chapter-03-language-basics.md) |
+| slice 改一个元素另一个也跟着变、map 写入 panic | [复合类型](./01-getting-started/chapter-04-composite-types.md) |
+| 函数怎么返回错误、`if err != nil` 是什么意思 | [函数与错误处理](./01-getting-started/chapter-05-functions-errors.md) |
+| 怎么把零散的语法组装成能用的工具 | [入门收尾项目](./01-getting-started/chapter-06-first-cli.md) |
+
+## 内容边界
+
+- 入门路径解释 Go 语言本身的机制与写法，示例只用标准库，不引入第三方依赖。
+- 核心路径与进阶路径的规划见[内容规划](./planning.md)；在相应页面发布前，本专题不承诺覆盖 Web 框架（Gin 等）、微服务与数据库接入的深入实践。

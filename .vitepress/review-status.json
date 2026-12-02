@@ -109,6 +109,12 @@
       "status": "pending",
       "lastVerified": null,
       "nextReview": "2027-03-01"
+    },
+    "go": {
+      "versionScope": "Go 1.22+；示例以本机工具链编译验证，版本相关事实按页面标注",
+      "status": "pending",
+      "lastVerified": null,
+      "nextReview": "2027-03-08"
     }
   }
 }
