@@ -22,6 +22,7 @@ const DOMAIN_LABELS: Record<string, string> = {
   python: 'Python',
   rabbitmq: 'RabbitMQ',
   redis: 'Redis',
+  rust: 'Rust',
   'reverse-engineering': '逆向工程',
   scenarios: '场景实战',
   spring: 'Spring',
@@ -247,11 +248,13 @@ gtag('config', 'G-ZV6SVQFCWW');`],
     nav: [
       {
         text: '编程语言',
-        activeMatch: '^/(java|csharp|python)/',
+        activeMatch: '^/(java|csharp|python|rust|go)/',
         items: [
           { text: 'Java', link: '/java/' },
           { text: 'C#', link: '/csharp/' },
           { text: 'Python', link: '/python/' },
+          { text: 'Go', link: '/go/' },
+          { text: 'Rust', link: '/rust/' },
         ],
       },
       { text: 'Spring', link: '/spring/', activeMatch: '^/spring/' },
@@ -297,6 +300,144 @@ gtag('config', 'G-ZV6SVQFCWW');`],
     ],
 
     sidebar: {
+      '/rust/': [
+        {
+          text: 'Rust 知识库',
+          link: '/rust/',
+        },
+        {
+          text: '入门与导览',
+          collapsed: true,
+          items: [
+            { text: '为什么学 Rust', link: '/rust/01-getting-started/chapter-01-why-rust' },
+            { text: 'Rust 学习地图', link: '/rust/01-getting-started/chapter-02-learning-map' },
+            { text: '安装与配置', link: '/rust/01-getting-started/chapter-03-installation' },
+            { text: '第一个项目：猜数字', link: '/rust/01-getting-started/chapter-04-first-project' },
+          ],
+        },
+        {
+          text: '语言核心',
+          collapsed: true,
+          items: [
+            { text: '类型与变量', link: '/rust/02-language-core/chapter-01-types' },
+            { text: '所有权与移动语义', link: '/rust/02-language-core/chapter-02-ownership' },
+            { text: '引用与借用', link: '/rust/02-language-core/chapter-03-borrowing' },
+            { text: '结构体、枚举与模式匹配', link: '/rust/02-language-core/chapter-04-struct-enum-match' },
+            { text: '泛型与 Trait', link: '/rust/02-language-core/chapter-05-generics-traits' },
+            { text: '集合与切片', link: '/rust/02-language-core/chapter-06-collections' },
+            { text: '错误处理', link: '/rust/02-language-core/chapter-07-error-handling' },
+            { text: '模块、Crate 与可见性', link: '/rust/02-language-core/chapter-08-modules' },
+            { text: '闭包与迭代器', link: '/rust/02-language-core/chapter-09-closures-iterators' },
+          ],
+        },
+        {
+          text: '类型与所有权深入',
+          collapsed: true,
+          items: [
+            { text: '生命周期', link: '/rust/03-types-ownership-deep/chapter-01-lifetimes' },
+            { text: '智能指针与内部可变性', link: '/rust/03-types-ownership-deep/chapter-02-smart-pointers' },
+            { text: 'Trait 对象与多态', link: '/rust/03-types-ownership-deep/chapter-03-trait-objects' },
+            { text: '线程并发', link: '/rust/03-types-ownership-deep/chapter-04-threads' },
+            { text: 'unsafe 与 FFI', link: '/rust/03-types-ownership-deep/chapter-05-unsafe-ffi' },
+            { text: '宏', link: '/rust/03-types-ownership-deep/chapter-06-macros' },
+          ],
+        },
+        {
+          text: '异步 Rust',
+          collapsed: true,
+          items: [
+            { text: 'Future 与 async/await', link: '/rust/04-async/chapter-01-future-model' },
+            { text: '跨 await 的 Send 约束', link: '/rust/04-async/chapter-02-send-across-await' },
+            { text: 'Pin 与自引用结构', link: '/rust/04-async/chapter-03-pin' },
+            { text: '取消安全', link: '/rust/04-async/chapter-04-cancellation' },
+            { text: 'Tokio 运行时', link: '/rust/04-async/chapter-05-tokio' },
+            { text: '异步生态实践', link: '/rust/04-async/chapter-06-ecosystem' },
+          ],
+        },
+        {
+          text: '工程实践',
+          collapsed: true,
+          items: [
+            { text: '编译为什么慢', link: '/rust/05-engineering/chapter-01-compile-time' },
+            { text: '加速编译的可行手段', link: '/rust/05-engineering/chapter-02-speed-up' },
+            { text: '管理 target 目录与二进制体积', link: '/rust/05-engineering/chapter-03-disk-usage' },
+            { text: '调试 Rust', link: '/rust/05-engineering/chapter-04-debugging' },
+            { text: '测试工作流', link: '/rust/05-engineering/chapter-05-testing' },
+            { text: '读懂编译器错误', link: '/rust/05-engineering/chapter-06-compiler-errors' },
+          ],
+        },
+        {
+          text: '实战项目',
+          collapsed: true,
+          items: [
+            { text: '项目一：命令行搜索工具', link: '/rust/06-projects/chapter-01-cli-tool' },
+            { text: '项目二：同步 HTTP 服务', link: '/rust/06-projects/chapter-02-http-server' },
+            { text: '项目三：异步 HTTP 服务', link: '/rust/06-projects/chapter-03-async-server' },
+          ],
+        },
+        {
+          text: '参考手册',
+          collapsed: true,
+          items: [
+            { text: '标准库类型速查', link: '/rust/reference/std-types' },
+            { text: '常见编译错误索引', link: '/rust/reference/compiler-errors' },
+            { text: 'Cargo 配置参考', link: '/rust/reference/cargo-config' },
+          ],
+        },
+      ],
+      '/go/': [
+        {
+          text: 'Go 知识库',
+          link: '/go/',
+        },
+        {
+          text: '入门路径',
+          collapsed: false,
+          items: [
+            { text: '为什么学 Go', link: '/go/01-getting-started/chapter-01-why-go' },
+            { text: '安装与第一个程序', link: '/go/01-getting-started/chapter-02-installation' },
+            { text: '语法骨架', link: '/go/01-getting-started/chapter-03-language-basics' },
+            { text: '复合类型', link: '/go/01-getting-started/chapter-04-composite-types' },
+            { text: '函数与错误处理', link: '/go/01-getting-started/chapter-05-functions-errors' },
+            { text: '入门收尾项目：HTTP 状态检查工具', link: '/go/01-getting-started/chapter-06-first-cli' },
+          ],
+        },
+        {
+          text: '核心路径',
+          collapsed: false,
+          items: [
+            { text: '方法、接口与类型系统', link: '/go/02-language-core/chapter-01-methods-interfaces' },
+            { text: 'slice 与 map 的底层行为', link: '/go/02-language-core/chapter-02-slice-map-internals' },
+            { text: '错误处理惯用法', link: '/go/02-language-core/chapter-03-error-handling' },
+            { text: 'goroutine 与 channel', link: '/go/02-language-core/chapter-04-goroutines-channels' },
+            { text: '共享变量与 sync 包', link: '/go/02-language-core/chapter-05-shared-variables-sync' },
+            { text: 'Context：取消、超时与传值', link: '/go/02-language-core/chapter-06-context' },
+            { text: '模块与依赖管理', link: '/go/02-language-core/chapter-07-modules' },
+            { text: '测试：从首个用例到表驱动', link: '/go/02-language-core/chapter-08-testing' },
+            { text: '标准库实战', link: '/go/02-language-core/chapter-09-stdlib' },
+          ],
+        },
+        {
+          text: '进阶路径',
+          collapsed: true,
+          items: [
+            { text: 'GMP 调度器', link: '/go/03-advanced/chapter-01-gmp-scheduler' },
+            { text: '垃圾回收与内存分配', link: '/go/03-advanced/chapter-02-gc-memory' },
+            { text: '内存模型与并发安全', link: '/go/03-advanced/chapter-03-memory-model' },
+            { text: '接口与反射的底层实现', link: '/go/03-advanced/chapter-04-interface-reflection' },
+            { text: '性能剖析与优化', link: '/go/03-advanced/chapter-05-profiling' },
+            { text: '设计哲学与惯用法', link: '/go/03-advanced/chapter-06-design-philosophy' },
+          ],
+        },
+        {
+          text: '参考手册',
+          collapsed: true,
+          items: [
+            { text: '常见陷阱速查', link: '/go/reference/common-pitfalls' },
+            { text: '工具链速查', link: '/go/reference/toolchain' },
+          ],
+        },
+      ],
       '/scenarios/': [
         {
           text: '场景实战',
