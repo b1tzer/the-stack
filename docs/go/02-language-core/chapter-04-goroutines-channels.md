@@ -186,7 +186,7 @@ fmt.Println("接收已关闭:", v, ok) // 0 false
 
 这两条规则的推论是社区约定：**channel 由发送方关闭，且只关一次**。接收方绝不 close——接收方无法知道是否还有其他发送者。
 
-## 6. goroutine 泄漏
+## 6. goroutine 泄漏 {#goroutine-leak}
 
 goroutine 没有显式停止 API。一个 goroutine 卡在永远无法就绪的发送或接收上，就会永久挂起，占着内存——这就是 goroutine 泄漏。两个典型形态：
 

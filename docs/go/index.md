@@ -7,9 +7,9 @@
 ## 内容地图
 
 - **[01 入门路径](./01-getting-started/chapter-01-why-go.md)**：Go 要解决的问题与学习地图、环境安装与第一个程序、语法骨架、slice/map/struct、函数与错误处理，最后组装出一个完整的命令行工具。
-- **[02 核心路径](./02-language-core/chapter-01-methods-interfaces.md)**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel。共享变量与 sync 包、Context、模块与依赖管理、测试、标准库实战规划中。
+- **[02 核心路径](./02-language-core/chapter-01-methods-interfaces.md)**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel；共享变量与 sync 包；Context；模块与依赖管理；测试；标准库实战。
 - **03 进阶路径（规划中）**：GMP 调度器；垃圾回收与内存分配；内存模型；接口与反射的底层实现；性能剖析；设计哲学与惯用法。
-- **参考手册（规划中）**：常见陷阱速查、工具链速查。
+- **参考手册**：[常见陷阱速查](./reference/common-pitfalls.md)；工具链速查规划中。
 
 ## 入口 A：按学习顺序读
 
@@ -20,7 +20,7 @@
 3. 沿[语法骨架](./01-getting-started/chapter-03-language-basics.md)与[复合类型](./01-getting-started/chapter-04-composite-types.md)读完，掌握组织数据的基本方式。
 4. 读[函数与错误处理](./01-getting-started/chapter-05-functions-errors.md)，从第一行代码起就按 Go 的约定处理错误。
 5. 用[入门收尾项目](./01-getting-started/chapter-06-first-cli.md)把前面的知识组装成一个完整工具。
-6. 沿 02 核心路径继续：[方法、接口与类型系统](./02-language-core/chapter-01-methods-interfaces.md) → [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) → [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) → [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md)。
+6. 沿 02 核心路径继续：[方法、接口与类型系统](./02-language-core/chapter-01-methods-interfaces.md) → [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) → [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) → [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md) → [共享变量与 sync 包](./02-language-core/chapter-05-shared-variables-sync.md) → [Context](./02-language-core/chapter-06-context.md) → [模块与依赖管理](./02-language-core/chapter-07-modules.md) → [测试](./02-language-core/chapter-08-testing.md) → [标准库实战](./02-language-core/chapter-09-stdlib.md)。
 
 ## 入口 B：按问题查找
 
@@ -38,6 +38,12 @@
 | `append` 改了「别人的」数据、大数组被小切片拖住 | [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) |
 | `errors.Is` 判断失效、panic 和 error 怎么选 | [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) |
 | 想并发加速程序、channel 关闭报 panic、goroutine 停不下来 | [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md) |
+| 共享变量被并发改坏、锁不会用、想检测数据竞争 | [共享变量与 sync 包](./02-language-core/chapter-05-shared-variables-sync.md) |
+| 请求怎么设超时、怎么取消进行中的任务 | [Context](./02-language-core/chapter-06-context.md) |
+| 依赖拉不下来、go.sum 报错、本地模块怎么联调 | [模块与依赖管理](./02-language-core/chapter-07-modules.md) |
+| 想给代码写测试、看覆盖率、测性能 | [测试](./02-language-core/chapter-08-testing.md) |
+| 文件/JSON/HTTP/时间/日志的惯用写法 | [标准库实战](./02-language-core/chapter-09-stdlib.md) |
+| 踩了坑想查「这是不是已知问题」 | [常见陷阱速查](./reference/common-pitfalls.md) |
 
 ## 内容边界
 
