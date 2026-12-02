@@ -5,13 +5,11 @@ level: intermediate
 
 # 跨 await 的状态与 Send 约束
 
-读完这一页，你能读懂「future 不能跨线程发送」类编译错误的成因，并用三种标准方法修复：缩小作用域、使用异步锁、跨 await 只保存可发送的数据。前置知识：读过[Future 与 async/await](./chapter-01-future-model.md)和[线程并发](../03-types-ownership-deep/chapter-04-threads.md)里的 `Send`/`Sync`。
+读完这一页，你能读懂「future 不能跨线程发送」类编译错误的成因，并知道三类修法——缩小作用域、使用异步锁、跨 await 只保存可发送的数据——各自何时使用。前置知识：读过[Future 与 async/await](./chapter-01-future-model.md)和[线程并发](../03-types-ownership-deep/chapter-04-threads.md)里的 `Send`/`Sync`。
 
 ## 1. await 点保存了什么
 
-上一章说过：每个 `.await` 都是暂停点，暂停期间还在用的局部变量保存在 Future 的状态机里。tokio 的多线程运行时默认要求任务可以**在多个工作线程之间迁移**——一个任务在某个 `.await` 挂起后，可能被另一个线程唤醒继续。这意味着：
-
-**跨 `.await` 存活的所有变量都必须是 `Send`。**
+上一章说过：每个 `.await` 都是暂停点，暂停期间还在用的局部变量保存在 Future 的状态机里。tokio 的多线程运行时默认要求任务可以**在多个工作线程之间迁移**——一个任务在某个 `.await` 挂起后，可能被另一个线程唤醒继续。这意味着：**当任务要被 spawn 到多线程运行时（Future 需要 `Send`），跨 `.await` 存活的所有变量都必须是 `Send`。**
 
 编译错误信息通常形如「future cannot be sent between threads safely」，括号里会指出是哪个变量不满足。最常见的踩坑者是标准库的 `MutexGuard`：
 
@@ -74,18 +72,18 @@ use std::rc::Rc;
 
 async fn build_data() -> Rc<String> {
     let shared = Rc::new(String::from("本地数据"));
-    let clone = Rc::clone(&shared);
-    drop(shared);
-    clone            // 返回 Rc，函数内没有跨 await
+    // 挂起期间 shared 还活着，被保存进 build_data 的 Future 状态机
+    tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+    shared
 }
 
 async fn task() {
-    let data = build_data().await;  // 问题：build_data 的 Future 状态机包含 Rc
+    let data = build_data().await;  // task 的状态机里保存着含 Rc 的 build_data
     println!("{data}");
 }
 ```
 
-`build_data().await` 在 `task` 里时，`build_data` 的状态机本身含 `Rc`，如果 `task` 被 spawn，整个任务不满足 `Send`。修法是把非 Send 的部分隔离在**同步函数**里：await 只返回最终的可发送值（如 `String`），让 `Rc` 留在异步函数之外：
+`build_data` 在 `.await` 挂起时仍持有 `Rc`，所以它的 Future 不是 `Send`；`task` 等待的正是这个 Future，状态机里嵌着它，`task` 也随之失去 `Send`——被 `tokio::spawn` 到多线程运行时时报错。修法是把非 Send 的部分隔离在**同步函数**里：await 只返回最终的可发送值（如 `String`），让 `Rc` 留在异步函数之外：
 
 ```rust
 fn build_data_sync() -> String {
@@ -109,6 +107,6 @@ async fn task() {
 3. 需要，且是锁 → 修法二（异步锁），确认锁粒度已经最小。
 4. 需要，且不是锁 → 修法三：把非 Send 操作挪出异步函数，让状态机里只有可发送的值。
 
-这个错误在官方异步工作组的用户故事里出现频率极高，是异步 Rust 的「第一道门槛」。它本质上是好事的信号：编译器替你把「这个任务将来可能被挪到别的线程」这件事检查过了。
+这是异步 Rust 最常见的入门门槛之一。它本质上是好事的信号：编译器替你把「这个任务将来可能被挪到别的线程」这件事检查过了。
 
 读完这一页，你能处理 Send 约束了。与它紧密相关的下一个门槛是 `Pin`——为什么 Future 会被「钉住」，下一章[Pin 与自引用结构](./chapter-03-pin.md)展开。

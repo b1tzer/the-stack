@@ -22,7 +22,7 @@ fn main() {
 输出（`dbg!` 默认写到 stderr，会带上文件位置）：
 
 ```txt
-[src/main.rs:4:18] factor * 21 = 42
+[src/main.rs:3:18] factor * 21 = 42
 42
 ```
 
@@ -62,7 +62,7 @@ RUST_LOG=info cargo run
 [2026-12-01T08:00:00Z WARN  myapp] 配置项缺失，使用默认值
 ```
 
-`tracing` 提供更丰富的结构化字段和 span 追踪，适合异步程序和需要关联日志的场景。选择：简单应用用 `log` + `env_logger`，异步服务或需要细粒度追踪用 `tracing` + `tracing-subscriber`。
+`tracing` 提供更丰富的结构化字段和 span 追踪，适合异步程序和需要关联日志的场景。选择：不需要 trace/span 关联时用 `log` + `env_logger`，异步服务或需要按请求关联日志时用 `tracing` + `tracing-subscriber`。
 
 ## 3. 调试器：断点与调用栈
 

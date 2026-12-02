@@ -87,7 +87,7 @@ replace-with = 'rsproxy-sparse'
 registry = "sparse+https://rsproxy.cn/index/"
 ```
 
-配置后 `cargo build` 拉取依赖时会走镜像。恢复官方源只需删除这两段。
+配置后 `cargo build` 拉取依赖时会走镜像。恢复官方源需要分别回退：删除 `~/.cargo/config.toml` 中的镜像配置；如果当前终端 `export` 过上面两个环境变量，执行 `unset RUSTUP_DIST_SERVER RUSTUP_UPDATE_ROOT` 或直接重开终端。
 
 **失败信号：** 如果配置镜像后 `cargo build` 报「failed to fetch」或长时间无进度，先确认镜像站是否仍然可用，再回退到官方源排查网络。
 

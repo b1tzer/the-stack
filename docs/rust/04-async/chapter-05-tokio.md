@@ -5,11 +5,11 @@ level: intermediate
 
 # Tokio 运行时：任务、超时与异步通道
 
-读完这一页，你能用 `#[tokio::main]` 启动运行时、用 `spawn` 派生任务、给异步操作加超时，并用异步通道连接任务。前置知识：读过[Future 与 async/await](./chapter-01-future-model.md)，理解执行器概念。
+读完这一页，你理解 tokio 运行时如何调度任务、超时与异步通道各自解决什么问题，并能用 `#[tokio::main]`、`spawn`、`timeout` 和异步通道写出常见代码。前置知识：读过[Future 与 async/await](./chapter-01-future-model.md)，理解执行器概念。
 
 ## 1. #[tokio::main] 与运行时
 
-标准库只定义 `Future`，执行器由生态提供，tokio 是事实标准。`#[tokio::main]` 是一个**属性宏**，把普通的 `main` 改写成「创建运行时 + 启动异步入口」的代码：
+标准库只定义 `Future`，执行器由生态提供；以本系列成文时的 tokio 1.x 为准，它是事实上的标准运行时。`#[tokio::main]` 是一个**属性宏**，把普通的 `main` 改写成「创建运行时 + 启动异步入口」的代码：
 
 ```rust
 #[tokio::main]
@@ -18,7 +18,18 @@ async fn main() {
 }
 ```
 
-运行时（runtime）由多个工作线程组成，每个线程上运行若干异步任务。默认 `#[tokio::main]` 创建**多线程运行时**；`#[tokio::main(flavor = "current_thread")]` 创建单线程运行时，适合不需要跨线程迁移的简单场景。上一章讲过的 `Send` 约束，正是在多线程运行时下任务可能被迁移到其他线程才出现的。
+运行时（runtime）由多个工作线程组成，每个线程上运行若干异步任务。默认 `#[tokio::main]` 创建**多线程运行时**；`#[tokio::main(flavor = "current_thread")]` 创建单线程运行时，适合任务只做 I/O 等待、不需要多核并行的场景。上一章讲过的 `Send` 约束，正是在多线程运行时下任务可能被迁移到其他线程才出现的。
+
+依赖沿用[Future 一章](./chapter-01-future-model.md)的写法（`features = ["full"]`，下表功能全部启用）。按需裁剪 feature 时对照这张表：
+
+| feature | 对应的 API |
+| :-- | :-- |
+| `macros` | `#[tokio::main]`、`#[tokio::test]` |
+| `rt`（多线程默认入口还需 `rt-multi-thread`） | `Runtime`、`block_on`、`tokio::spawn`、`spawn_blocking` |
+| `time` | `sleep`、`timeout` |
+| `sync` | `mpsc`、`watch`、`Mutex` |
+
+失败信号与回退：在运行时之外调用 `tokio::spawn`、`tokio::time::sleep` 会 panic，报错含 `there is no reactor running`——回退方式是把调用移进 `#[tokio::main]` 的 async 入口，或先手动 `Runtime::new().block_on(...)`；反过来，在异步上下文里再调用 `Runtime::block_on` 会 panic（`Cannot start a runtime from within a runtime`）——嵌套处改用 `spawn` 派生任务，`block_on` 只留在最外层同步入口。
 
 ## 2. spawn：派生独立任务
 

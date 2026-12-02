@@ -1,5 +1,5 @@
 ---
-type: explanation
+type: howto
 level: basic
 ---
 
@@ -13,23 +13,27 @@ Rust 的报错信息以「详尽」著称，一条典型错误包含四部分：
 
 ```txt
 error[E0382]: borrow of moved value: `s`
-  --> src/main.rs:3:11
-   |
-2  |     let s = String::from("hello");
-   |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
-3  |     let t = s;
-   |             ^ value moved here
-4  |     println!("{s}");
-   |               ^ value borrowed here after move
-   |
-   = note: ...
+ --> src/main.rs:4:16
+  |
+2 |     let s = String::from("hello");
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+3 |     let t = s;
+  |             - value moved here
+4 |     println!("{s}");
+  |                ^ value borrowed here after move
+  |
+  = note: this error originates in the macro `$crate::format_args_nl` which comes from the expansion of the macro `println` (in Nightly builds, run with -Z macro-backtrace for more info)
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let t = s.clone();
+  |              ++++++++
 ```
 
 四部分分别是：
 
 - **错误码与一句话概括**：`error[E0382]: borrow of moved value`。`E0382` 是稳定错误码，一句话说明发生了什么。
-- **位置**：`--> src/main.rs:3:11` 指向出错的文件、行、列。
-- **代码上下文**：相关代码片段，用 `^` 和 `|` 标出关键位置，并附注解（`value moved here`）。
+- **位置**：`--> src/main.rs:4:16` 指向出错的文件、行、列——这里是**使用**发生的位置；移动发生的位置用下方的 `-` 标注在第 3 行。
+- **代码上下文**：相关代码片段，用 `^`（主位置）和 `-`（相关位置）标出关键点，并附注解（`value moved here`）。
 - **帮助与建议**：`help:` 给出可直接照做的修复，`note:` 补充背景。
 
 阅读顺序：先看一句话概括，再看 `help:` 建议，最后才回到代码上下文逐行核对。多数错误在「概括 + help」两层就已经能解决。
@@ -48,15 +52,11 @@ rustc --explain E0382
 
 **E0382：borrow of moved value（移动后使用）。** 值的所有权已经移走，又尝试使用它。定位：找到「移动发生的位置」，要么在移动前用完，要么改用引用/`clone`（见[所有权与移动语义](../02-language-core/chapter-02-ownership.md)）。
 
-**E0597：borrowed value does not live long enough（借用的值活得不够久）。** 返回或持有了指向局部变量的引用。定位：被借用的值在哪个作用域结束时释放，引用为什么比它活得久（见[生命周期](../03-types-ownership-deep/chapter-01-lifetimes.md)）。
+**E0599：method not found（方法不存在）。** 常见于「方法在 Trait 里但没导入」，或「类型不匹配」。`E0599` 的报错通常会提示「items from traits can only be used if the trait is in scope」——补上 `use` 即可。
 
-**E0502：cannot borrow as mutable because it is also borrowed as immutable（同时存在可变与不可变借用）。** 一个值被只读借用期间，又尝试可变借用。定位：缩小只读借用的作用域，或复制一份数据（见[引用与借用](../02-language-core/chapter-03-borrowing.md)）。
+**E0596：cannot borrow as mutable, as it is not declared mutable（对不可变绑定取可变借用）。** 要修改的变量没有声明 `mut`。定位：给绑定加 `mut`，或把可变操作挪进能拿到 `&mut` 的地方。
 
-**E0308：mismatched types（类型不匹配）。** 期望类型与实际类型不符，报错信息会明确列出两个类型。定位：看期望类型，决定是改声明还是加转换（`as`、`into`）。
-
-**E0277：trait bound not satisfied（Trait 约束不满足）。** 类型没有实现某个 Trait。报错信息会列出缺失的 Trait 和涉及的类型。定位：给类型实现 Trait，或改用满足约束的类型。
-
-**E0596 / E0599：method not found（方法不存在）。** 常见于「方法在 Trait 里但没导入」，或「类型不匹配」。`E0599` 的报错通常会提示「items from traits can only be used if the trait is in scope」——补上 `use` 即可。
+其余高频错误码——E0597 生命周期、E0502 借用冲突、E0308 类型不匹配、E0277 Trait 约束不满足——按同样的思路定位：先读一句话概括和 `help:` 建议，再到[常见编译错误索引](../reference/compiler-errors.md)查对应条目的成因与修复方向，需要完整讲解时用 `rustc --explain`。
 
 ## 4. 把报错当作学习素材
 

@@ -5,7 +5,7 @@ level: basic
 
 # 常见编译错误索引
 
-本页按错误码列出高频编译错误的一句话含义、典型成因与修复方向。详细解释用 `rustc --explain EXXXX` 查看。
+本页按错误码列出高频编译错误的一句话含义、典型成因与修复方向，供排查报错时快速查阅。读完这一页，拿到 `E0xxx` 就能先查到定位方向；详细解释用 `rustc --explain EXXXX` 查看。
 
 ## 所有权与借用
 
@@ -23,8 +23,10 @@ level: basic
 | 错误码 | 含义 | 成因与修复 |
 | :-- | :-- | :-- |
 | E0106 | missing lifetime specifier | 函数返回引用但无法推断生命周期。显式标注 |
-| E0495 | cannot infer an appropriate lifetime | 生命周期关系无法自动推断。补标注或调整返回类型 |
+| E0495 | cannot infer an appropriate lifetime | 编译器已不再发出此码，仅历史代码可见 |
 | E0496 | lifetime name shadows a lifetime already in scope | 生命周期名重复。换名 |
+
+「lifetime may not live long enough」这类生命周期诊断**没有错误码**，直接读报错正文即可。
 
 ## 类型系统
 
@@ -42,13 +44,15 @@ level: basic
 | :-- | :-- | :-- |
 | E0609 | no field on type | 访问了不存在的字段。核对字段名或类型 |
 | E0277 | the size for values of type cannot be known | 类型大小不可知（常见于 trait 对象）。用 `&dyn` 或 `Box<dyn>` |
-| E0591 | lifetime may not live long enough | 闭包捕获与生命周期冲突。调整闭包签名 |
+| E0716 | temporary value dropped while borrowed | 临时值在借用结束前被释放（如 `&s.trim()`）。先绑定给变量再借用 |
+
+同一个错误码可以对应不同的诊断：E0277 既可表示上文「类型系统」一节的 Trait 未实现，也可表示上表的类型大小不可知——以报错正文的一句话概括为准。
 
 ## 宏与属性
 
 | 错误码 | 含义 | 成因与修复 |
 | :-- | :-- | :-- |
-| E0308（宏展开） | macro expansion 相关 | 见报错中的「in this macro invocation」定位调用点 |
+| E0308 | mismatched types（出现在宏展开中） | 类型不匹配，但位置指向宏展开后的代码。按报错中的 `in this macro invocation` 回到宏调用点，核对传入的值 |
 
 ## 使用方式
 
@@ -57,4 +61,4 @@ level: basic
 3. 复杂报错从最后一个 `error[` 开始读，先解决根因。
 4. 报错信息里出现不认识的术语（`Copy`、`borrow`、`lifetime`）时，回到正文对应章节理解该概念。
 
-本索引只列高频项，完整错误码列表见 `rustc --explain` 或官方错误索引。
+本索引只列高频项，完整错误码列表见 `rustc --explain` 或官方错误索引。读完这一页，高频报错的定位方向你有了速查表：先在这里查方向，再用 `--explain` 看官方详解。

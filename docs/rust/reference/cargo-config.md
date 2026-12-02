@@ -5,7 +5,7 @@ level: intermediate
 
 # Cargo 配置参考
 
-本页汇集 `Cargo.toml` 的常用配置段与 `cargo` 常用命令，供快速查阅。版本基准 Rust 1.88。
+本页汇集 `Cargo.toml` 的常用配置段与 `cargo` 常用命令，供快速查阅。读完这一页，要找某个配置项或命令时，你知道到哪一段定位。版本基准 Rust 1.88。
 
 ## Cargo.toml 常用段
 
@@ -26,15 +26,15 @@ serde = "1"
 # 构建脚本使用的依赖
 
 [profile.dev]
-opt-level = 0                # 开发构建优化等级（0~3、s、z）
+opt-level = 0                # 开发构建优化等级（0~3、s、z；默认即 0）
 [profile.dev.package."*"]
-opt-level = 3                # 依赖单独优化
+opt-level = 3                # 依赖单独优化（非默认，需手动添加）
 
 [profile.release]
-opt-level = "z"              # 体积优先
-lto = true                   # 链接期优化
-strip = true                 # 剥离符号
-panic = "abort"              # panic 直接终止
+opt-level = "z"              # 体积优先（默认为 3）
+lto = true                   # 链接期优化（默认关）
+strip = true                 # 剥离符号（默认关）
+panic = "abort"              # panic 直接终止（默认 "unwind"）
 
 [workspace]
 members = ["core", "web"]    # workspace 成员
@@ -79,14 +79,13 @@ full = ["std", "async"]      # 特性开关
 
 ```toml
 [build]
-target-dir = "target"        # 产物目录
+target-dir = "target"        # 产物目录（默认 target）
+# jobs = 8                  # 并行编译任务数（默认为 CPU 逻辑核心数）
+rustc-wrapper = "sccache"    # 编译器包装（缓存，需先安装 sccache）
 
 [target.x86_64-unknown-linux-gnu]
 linker = "clang"             # 指定链接器
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
-
-[env]
-RUSTC_WRAPPER = "sccache"    # 编译器包装（缓存）
 ```
 
 全局配置位于 `~/.cargo/config.toml`，项目配置位于项目内 `.cargo/config.toml`，后者优先。
@@ -96,3 +95,5 @@ RUSTC_WRAPPER = "sccache"    # 编译器包装（缓存）
 - 加速编译的具体操作见[加速编译的可行手段](../05-engineering/chapter-02-speed-up.md)。
 - 减小二进制体积见[管理 target 目录与二进制体积](../05-engineering/chapter-03-disk-usage.md)。
 - 依赖引入与模块组织见[模块、Crate 与可见性](../02-language-core/chapter-08-modules.md)。
+
+读完这一页，Cargo 的常用配置与命令有了速查入口；某个配置具体怎么选，按上面的相关页面去看对应的操作页。

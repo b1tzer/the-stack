@@ -9,7 +9,7 @@ level: basic
 
 ## 1. target 目录为什么大
 
-`cargo build` 的所有中间产物都放在项目的 `target/` 目录：每个依赖的编译结果、每个 profile 的产物（`debug/`、`release/`）、增量编译缓存、依赖源码副本。一个普通项目编译几次后，`target/` 达到数 GB 很常见——这正是 2025 年调查里约 22% 开发者报告「磁盘占用大」的来源。
+`cargo build` 的所有中间产物都放在项目的 `target/` 目录：每个依赖的编译结果、每个 profile 的产物（`debug/`、`release/`）、增量编译缓存、依赖源码副本。一个普通项目编译几次后，`target/` 达到数 GB 很常见——「磁盘占用大」也因此出现在 Rust 开发者的痛点调查里。
 
 看它到底占了多少：
 
@@ -35,7 +35,7 @@ cargo clean
 
 删除整个 `target/` 目录。下次构建从零开始，适合「这个项目暂时不碰了」或「target 异常损坏」。
 
-**保留依赖、只清本地产物：** 更精细的做法用 sccache 或手动删除，但 cargo 本身没有「只清本地 crate」的命令。折中是 `cargo clean -p <crate>` 只清理某个 crate 的产物。
+**更细粒度的清理：** `cargo clean -p <crate>` 只清理指定 crate 的产物、保留依赖；但 cargo 没有「一键只清本地成员、保留依赖」的命令。要大规模腾空间还是 `cargo clean` 整个删掉，配合 sccache（见上一章）让重建时的依赖部分快速命中缓存。
 
 **多个项目共享占用：** 每个项目的 `target/` 是独立的。同时维护十几个项目，磁盘压力成倍。两个做法：不用的项目 `cargo clean`；用 sccache 把跨项目的缓存集中到一处（见上一章）。
 
@@ -56,6 +56,8 @@ panic = "abort"      # panic 时直接终止，不生成 unwind 表
 ```bash
 ls -lh target/release/your_binary
 ```
+
+`your_binary` 换成 `Cargo.toml` 中 `[package] name` 对应的可执行文件名——`name = "myapp"` 的项目就是 `target/release/myapp`。
 
 **每条手段的取舍：**
 
@@ -83,12 +85,12 @@ syn v2.0.100
 └── ...
 ```
 
-同名 crate 的多个版本会各自编译一份、各自占用体积。用 `cargo update -p <crate>` 或升级依赖来收敛版本，或 `cargo tree -i <crate>` 反向追查是谁引入的。
+同名 crate 的多个版本会各自编译一份、各自占用体积。`cargo tree -d` 列出的重复是 semver 不兼容的版本（如 `syn` 1.x 与 2.x），`cargo update -p` 只能在兼容范围内升级、无法把它们合并——收敛的办法是用 `cargo tree -i <crate>` 反向追查是谁引入了旧版本，再把那个依赖方升级到支持新版本的版本。
 
 ## 5. 日常习惯
 
 - 磁盘紧张时先 `cargo clean`，这是最快、最安全的回收手段。
-- `target/` 大小与源码无关，别因为它大而担心「哪里泄漏了」——它是缓存，不是 bug。
+- `target/` 与源码仓库体积没有固定比例，随代码与依赖规模增长属正常；别因为它大而担心「哪里泄漏了」——它是缓存，不是 bug。
 - 发布产物追求小体积时，用第 3 节的 release 配置，而不是精简功能。
 
 读完这一页，你能控制编译产物的磁盘占用。编译之外，写出能定位问题的代码同样重要——下一章[调试 Rust](./chapter-04-debugging.md)讲调试工具的选择。

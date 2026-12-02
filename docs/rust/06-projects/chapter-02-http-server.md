@@ -40,7 +40,7 @@ fn main() {
 curl http://127.0.0.1:7878/
 ```
 
-服务端终端会打印「收到连接」，curl 会一直等待响应（因为服务还没回数据）。按 `Ctrl+C` 结束服务。
+服务端终端会打印「收到连接」，随后循环体结束、`stream` 被关闭，连接立即断开。curl 收不到任何响应字节，立刻报错退出（本机实测为 `curl: (56) Recv failure: Connection reset by peer`，部分环境是 `curl: (52) Empty reply from server`），不会一直等待——这是预期行为：这一节的服务还没有写响应，下一步才加上。按 `Ctrl+C` 结束服务。
 
 ## 3. 读取请求并返回响应
 
@@ -141,14 +141,14 @@ fn main() {
 }
 ```
 
-`thread::spawn` 把每个连接的处理交给独立线程，`stream` 通过 `move` 闭包移进线程（见[线程并发](../03-types-ownership-deep/chapter-04-threads.md)）。现在多个连接可以同时被处理。
+`thread::spawn` 把每个连接的处理交给独立线程。`handle_client` 按值接收 `stream`，闭包因此按移动捕获它，所有权随线程转移（见[线程并发](../03-types-ownership-deep/chapter-04-threads.md)）。现在多个连接可以同时被处理。
 
 ## 5. 项目里发生了什么
 
 这个不到 40 行的服务里，核心机制是：
 
 - **`TcpListener::incoming`**：阻塞等待连接，产出 `TcpStream`。
-- **`thread::spawn`**：每个连接一个线程，`move` 转移 `stream` 所有权。
+- **`thread::spawn`**：每个连接一个线程，闭包按移动捕获 `stream`、转移其所有权。
 - **HTTP 响应格式**：状态行、`Content-Length`、空行、正文，缺一不可。
 - **错误处理**：`expect` 用于「这里失败就是环境问题」的场景。
 

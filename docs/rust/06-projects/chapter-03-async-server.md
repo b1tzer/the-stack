@@ -74,7 +74,7 @@ curl http://127.0.0.1:7878/
 
 对比上一章，改动集中在三处：
 
-**`TcpListener::bind` 返回 `Result` 且要 `.await`。** 同步版 `bind` 直接返回 `TcpListener`，异步版是异步函数，绑定需要 `.await`。`incoming()` 也换成 `accept().await`——每次等待一个连接，等待期间不占用线程。
+**`bind` 都返回 `Result`，异步版还要 `.await`。** 同步版 `TcpListener::bind` 返回 `Result`，上一章用 `.expect` 处理即可；异步版除返回 `Result` 外还是异步函数，绑定需要 `.await`。`incoming()` 也换成 `accept().await`——每次等待一个连接，等待期间不占用线程。
 
 **读写要 `.await`。** `read` 和 `write_all` 都是异步的，数据没就绪时挂起任务而不是阻塞线程。
 
@@ -88,13 +88,13 @@ curl http://127.0.0.1:7878/
 | 线程数 | 等于连接数 | 固定几个工作线程 |
 | 等待 I/O 时 | 线程阻塞 | 任务挂起，线程去跑别的任务 |
 | 连接很多时的开销 | 线程创建与切换成本高 | 任务很轻，可支撑海量连接 |
-| 适用场景 | 连接少、CPU 密集 | 大量 I/O 等待（网络服务） |
+| 适用场景 | 连接数少、模型简单 | 大量连接、大量 I/O 等待（网络服务） |
 
 异步版在「大量连接、大量等待」的场景下优势明显，这也是 Web 服务普遍用异步模型的原因。它换来的复杂度在[异步系列](../04-async/chapter-01-future-model.md)里已经系统讲过：`Send` 约束、`Pin`、取消安全。
 
 ## 5. 加上并发上限
 
-`tokio::spawn` 对连接数来者不拒，恶意或突发流量可能撑爆资源。用 `Semaphore` 限制同时处理的连接数（见[异步生态实践](../04-async/chapter-06-ecosystem.md)）：
+`tokio::spawn` 对连接数来者不拒，恶意或突发流量可能撑爆资源。用 `Semaphore` 限制同时处理的连接数（见[异步生态实践](../04-async/chapter-06-ecosystem.md)）。下面整体替换第 2 节的 `main`——`handle_client` 与 `TcpListener` 的导入沿用第 2 节，文件顶部再加两个 `use`：
 
 ```rust
 use std::sync::Arc;

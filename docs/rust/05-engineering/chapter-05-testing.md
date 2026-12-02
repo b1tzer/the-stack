@@ -53,7 +53,7 @@ cargo test
 预期输出（末尾）：
 
 ```txt
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
 常用选项：

@@ -5,7 +5,7 @@ level: basic
 
 # 闭包与迭代器
 
-读完这一页，你能写闭包、理解它如何捕获环境变量，并用迭代器把循环改写成链式操作。这是语言核心的最后一章。前置知识：读过[结构体、枚举与模式匹配](./chapter-04-struct-enum-match.md)和[引用与借用](./chapter-03-borrowing.md)。
+读完这一页，你能写闭包、理解它如何捕获环境变量，并用迭代器把循环改写成链式操作。这是语言核心的最后一章。前置知识：读过[结构体、枚举与模式匹配](./chapter-04-struct-enum-match.md)、[泛型与 Trait](./chapter-05-generics-traits.md)、[集合与切片](./chapter-06-collections.md)和[引用与借用](./chapter-03-borrowing.md)。
 
 ## 1. 闭包：捕获环境的匿名函数
 
@@ -139,7 +139,7 @@ fn main() {
 逐段看：
 
 - `filter` 保留谓词为真的元素。`nums.iter()` 产出的是 `&i32`，闭包收到 `&&n`，`&&n` 解引用两次得到值，判断奇偶。
-- `map` 对每个元素变换。闭包收到 `&n`，`n * n` 在 `&i32` 上可以计算（Rust 自动解引用）。
+- `map` 对每个元素变换。`nums.iter()` 产出 `&i32`，闭包用模式 `&n` 把它解构为 `i32`，`n * n` 在 `i32` 上计算。
 - `collect` 把迭代器收进集合。目标类型由变量标注 `Vec<i32>` 决定。
 
 `collect` 还能收成 `HashMap`、`String` 等任何实现了 `FromIterator` 的类型，靠类型标注决定产物。其他常用适配器：`take`（取前 n 个）、`skip`（跳过前 n 个）、`fold`（累积）、`sum`、`any`、`all`、`find`。

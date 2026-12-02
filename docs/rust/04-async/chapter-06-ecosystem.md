@@ -37,9 +37,26 @@ async fn main() {
 本地数据 1
 ```
 
-实现者按普通 Trait 方法的方式写，函数体照常用 `.await`。调用方通过泛型或 `dyn Fetcher` 使用它——后者要求 Trait 对象安全，异步方法会让返回类型变成「钉住的 Future」，涉及 `Send` 约束时需要显式标注（写法是 `-> impl Future<Output = String> + Send`，配合 `dyn Fetcher` 使用）。多数服务端场景用泛型参数接收实现者，避免了这些标注。
+实现者按普通 Trait 方法的方式写，函数体照常用 `.await`。调用方用**泛型参数**接收实现者时，原生 `async fn` 直接可用；但含 `async fn` 的 Trait **不是对象安全的**，不能用于 `dyn Fetcher`（编译报 E0038）。需要 Trait 对象时，把返回类型显式写成装箱的 Future：
 
-旧的 async-trait crate 仍然常见于存量代码，阅读时知道它是 1.75 之前的替代方案即可，新代码直接用原生语法。
+```rust
+use std::future::Future;
+use std::pin::Pin;
+
+trait DynFetcher {
+    fn fetch(&self, id: u32) -> Pin<Box<dyn Future<Output = String> + Send + '_>>;
+}
+
+impl DynFetcher for LocalFetcher {
+    fn fetch(&self, id: u32) -> Pin<Box<dyn Future<Output = String> + Send + '_>> {
+        Box::pin(async move { format!("本地数据 {id}") })
+    }
+}
+```
+
+这正是 async-trait 宏生成的形状。多数服务端场景用泛型参数接收实现者，不需要这些标注。
+
+旧的 async-trait crate 仍然常见于存量代码，阅读时知道它是 1.75 之前的替代方案即可；新代码在泛型场景直接用原生语法，需要 trait 对象时再用 async-trait 或手写上面的装箱返回类型。
 
 ## 2. async 闭包
 
@@ -61,7 +78,7 @@ async fn main() {
 42
 ```
 
-`async ||` 返回一个 Future，同样惰性——必须 `.await` 才执行。捕获环境的方式与普通闭包一致（借用、可变借用或 `move`）。异步闭包主要用于把「带参数的异步操作」作为值传递，比如给集合的 `map` 传入异步变换、再并发收集结果。
+`async ||` 返回一个 Future，同样惰性——必须 `.await` 才执行。捕获环境的方式与普通闭包一致（借用、可变借用或 `move`）。异步闭包主要用于把「带参数的异步操作」作为值传递，比如给集合的 `map` 传入异步变换——注意 `map` 只产出一串 Future，此时还没执行；要真正并发收集结果，还要配合 `buffer_unordered`、`join_all` 这类组合子。
 
 ## 3. 生态分层
 
@@ -75,7 +92,7 @@ async fn main() {
 | 数据 | `sqlx`（SQL 异步）、`redis`（异步客户端） | 数据库与缓存 |
 | 流处理 | `tokio-stream`、`async-stream` | `Stream` 适配器与流生成 |
 
-选库的原则与同步生态一致：先看 tokio 自带能力，再上生态。`reqwest` 覆盖绝大多数 HTTP 客户端需求，`axum` 是当前主流的服务端框架选择。本页不展开具体框架用法，它们各自有完善的官方文档。
+选库的原则与同步生态一致：先看 tokio 自带能力，再上生态。就本系列成文时的 tokio 1.x 生态而言，`reqwest` 覆盖绝大多数 HTTP 客户端需求，`axum` 是主流的服务端框架选择之一。本页不展开具体框架用法，它们各自有完善的官方文档。
 
 ## 4. 并发上限：JoinSet 与 Semaphore
 
@@ -122,7 +139,7 @@ async fn main() {
 use std::sync::Arc;
 use tokio::sync::Semaphore;
 
-async fn limited_work(semaphore: &Semaphore, i: u32) {
+async fn limited_work(semaphore: Arc<Semaphore>, i: u32) {
     let _permit = semaphore.acquire().await.unwrap();  // 拿不到许可就挂起
     println!("任务 {i} 获得许可");
     tokio::time::sleep(std::time::Duration::from_millis(50)).await;
@@ -136,7 +153,7 @@ async fn main() {
     let mut handles = vec![];
     for i in 0..4 {
         let semaphore = Arc::clone(&semaphore);
-        handles.push(tokio::spawn(limited_work(&semaphore, i)));
+        handles.push(tokio::spawn(limited_work(semaphore, i)));  // Arc 移入任务，满足 'static
     }
     for handle in handles {
         handle.await.unwrap();

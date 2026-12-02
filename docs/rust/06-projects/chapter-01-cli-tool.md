@@ -5,7 +5,7 @@ level: basic
 
 # 项目一：命令行搜索工具
 
-读完这一页，你完成了一个命令行工具：接收关键词和文件名，打印文件中包含关键词的每一行。过程中你整合了错误处理、迭代器和模块知识。前置知识：读完 02 语言核心系列。
+读完这一页，你完成了一个命令行工具：接收关键词和文件名，打印文件中包含关键词的每一行。过程中你整合了错误处理、迭代器和模块知识。前置知识：读完[02 语言核心系列](../02-language-core/chapter-01-types.md)。
 
 ## 1. 目标与准备
 
@@ -176,7 +176,7 @@ cargo run -- nobody 不存在的文件.txt
 读取 不存在的文件.txt 失败：No such file or directory (os error 2)
 ```
 
-程序以退出码 1 结束，而不是 panic 的调用栈——这是命令行工具应有的行为。
+程序以退出码 1 结束，而不是 panic 的调用栈——这是命令行工具应有的行为。macOS/Linux 上 `cargo run` 把控制权直接交给程序，输出就是上面这些；Windows 上 cargo 还会在这行之后补一条自己的报错 `error: process didn't exit successfully: ... (exit status: 1)`，那行来自 cargo 而不是程序。
 
 ## 6. 用迭代器链替代循环
 

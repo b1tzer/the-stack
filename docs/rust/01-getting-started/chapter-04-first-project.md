@@ -81,24 +81,31 @@ cargo add rand
 rand = "0.10.4"
 ```
 
-版本号以你执行时的最新版本为准。修改 `main.rs`，在函数开头生成随机数：
+版本号以你执行时的最新版本为准。把 `main.rs` 的完整内容改为（相比上一步只多了生成随机数的一行）：
 
 ```rust
+use std::io;
+
 fn main() {
     println!("猜一个 1 到 100 之间的数字！");
 
     let secret_number = rand::random_range(1..=100);
 
     let mut guess = String::new();
-    // 以下不变……
+
+    io::stdin()
+        .read_line(&mut guess)
+        .expect("读取输入失败");
+
+    println!("你猜的是：{guess}");
 }
 ```
 
-`rand::random_range(1..=100)` 生成一个 1 到 100 之间（含两端）的随机整数。`1..=100` 是范围表达式，两个点表示不含右端点，`..=` 表示包含右端点。
+`rand::random_range(1..=100)` 生成一个 1 到 100 之间（含两端）的随机整数。`1..=100` 是范围表达式：`..` 表示不含右端点（`1..100` 是 1 到 99），`..=` 表示包含右端点，所以这里用 `..=`。
 
 这里没有写 `use rand::...`，直接用 `rand::random_range(...)` 完整路径调用。`use` 的作用只是给路径起短名字，不是「引入功能」——`std::io::stdin()` 不写 `use std::io;` 时同样可以用完整路径调用。写完整路径（如 `rand::random_range`）还是先用 `use` 再写短名（如 `io::stdin`），只是书写风格的选择。
 
-运行 `cargo run`，程序行为暂时没有可见变化——随机数被算出来但没有用上。下一节让它参与比较。
+运行 `cargo run`，程序行为暂时没有可见变化——随机数被算出来但没有用上（编译时会有 `unused variable: secret_number` 警告，下一节就会用到它）。
 
 ## 4. 比较大小
 
@@ -199,7 +206,7 @@ fn main() {
 
 - `loop { ... }` 表示无限循环，只有执行到 `break` 才退出。
 - 解析输入不再用 `expect`，改用 `match`：`Ok(num)` 表示解析成功，取到数字；`Err(_)` 表示失败，打印提示后 `continue` 直接开始下一轮循环。这样输入 `abc` 不会让程序退出。
-- 猜对的分支多了一个 `break`，结束循环。`continue` 和 `break` 在[控制流](../02-language-core/chapter-01-types.md)一章还会遇到。
+- 猜对的分支多了一个 `break`，退出循环；解析失败的分支用 `continue` 跳过本次循环、直接进入下一轮。
 
 运行并依次输入 `abc`、`50`、`25`（随机数不同，输出会有差异）：
 

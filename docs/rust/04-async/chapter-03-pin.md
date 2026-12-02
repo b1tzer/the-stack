@@ -18,7 +18,7 @@ struct SelfReferential {
 }
 ```
 
-移动这个结构时，`data` 的字节被复制到新位置，但 `ptr` 还指向旧地址——悬垂。安全的 Rust 通过借用规则禁止构造这种结构（`data` 和 `ptr` 无法同时满足借用检查），所以正常代码里自引用结构不存在。
+移动这个结构时，`data` 的字节被复制到新位置，但 `ptr` 还指向旧地址——悬垂。用**引用**构造这种结构会被借用检查禁止（`data` 和 `ptr` 的借用无法同时成立）；用裸指针则可以在完全安全的代码里把它造出来，但移动之后解引用 `ptr` 是未定义行为，写解引用代码需要 `unsafe`。所以能安全使用的自引用结构实际上不存在。
 
 **但 async 函数的状态机恰恰是自引用结构。** 编译器把 `async fn` 拆成状态机，`.await` 暂停时，局部变量保存在状态机里；如果局部变量之间存在引用关系（例如一个变量持有另一个变量的借用，或一个 `String` 与指向它的引用并存），状态机就自引用了。这就产生矛盾：Future 必须能移动（任务在内存中搬迁、`Box` 移动），而自引用结构移动就坏。
 
@@ -80,11 +80,26 @@ fn main() {
 ```rust
 use std::pin::pin;
 
+async fn multiply(a: i32, b: i32) -> i32 {
+    a * b
+}
+
 async fn main_flow() {
     let future = pin!(multiply(4, 5));   // 钉在栈上
     let value = future.await;
     println!("{value}");
 }
+
+fn main() {
+    let runtime = tokio::runtime::Runtime::new().unwrap();
+    runtime.block_on(main_flow());
+}
+```
+
+输出：
+
+```txt
+20
 ```
 
 **`poll` 签名里的 `Pin`。** 自己实现 `Future` 或调用底层接口时，`poll(self: Pin<&mut Self>, ...)` 的 `Pin` 就是上面机制的直接体现。执行器持有的是 `Pin<&mut Future>`，poll 只能通过钉住的引用来做。
@@ -94,7 +109,7 @@ async fn main_flow() {
 `Pin` 相关的编译错误通常长这样：某个值「cannot be unpinned」或方法「requires pinning」。日常遇到时按两条处理：
 
 - 需要存储或移动 Future 时，用 `Box::pin`（或 `pin!`）显式钉住。
-- 错误常出现在 `select!`、`join!` 或自研轮询代码里——这些宏内部会对 Future 做 `Pin` 操作，传入的 Future 要能被钉住。标准做法是循环外 `pin!` 循环外复用同一个 Future（见下一章取消安全里的模式）。
+- 错误常出现在 `select!`、`join!` 或自研轮询代码里——这些宏内部会以 `Pin<&mut Future>` 的形式轮询传入的 Future。要在循环里跨轮复用同一个 Future，得拿到它的 `&mut`：`Unpin` 类型直接传 `&mut` 就行，async 状态机是 `!Unpin`，要先用 `pin!`（或 `Box::pin`）固定住再复用（见下一章取消安全里的模式）。
 
 `Unpin` 是一个自动 Trait：类型的所有字段都可安全移动，类型就自动是 `Unpin`。async 状态机之所以 `!Unpin`，正是因为其中可能有自引用。普通数据（`i32`、`String`、`Vec`）都是 `Unpin`，所以你在同步代码里永远感觉不到 Pin 的存在——它只为「位置敏感」的类型存在。
 
