@@ -418,10 +418,23 @@ gtag('config', 'G-ZV6SVQFCWW');`],
           ],
         },
         {
+          text: '进阶路径',
+          collapsed: true,
+          items: [
+            { text: 'GMP 调度器', link: '/go/03-advanced/chapter-01-gmp-scheduler' },
+            { text: '垃圾回收与内存分配', link: '/go/03-advanced/chapter-02-gc-memory' },
+            { text: '内存模型与并发安全', link: '/go/03-advanced/chapter-03-memory-model' },
+            { text: '接口与反射的底层实现', link: '/go/03-advanced/chapter-04-interface-reflection' },
+            { text: '性能剖析与优化', link: '/go/03-advanced/chapter-05-profiling' },
+            { text: '设计哲学与惯用法', link: '/go/03-advanced/chapter-06-design-philosophy' },
+          ],
+        },
+        {
           text: '参考手册',
           collapsed: true,
           items: [
             { text: '常见陷阱速查', link: '/go/reference/common-pitfalls' },
+            { text: '工具链速查', link: '/go/reference/toolchain' },
           ],
         },
       ],

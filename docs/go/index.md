@@ -8,8 +8,8 @@
 
 - **[01 入门路径](./01-getting-started/chapter-01-why-go.md)**：Go 要解决的问题与学习地图、环境安装与第一个程序、语法骨架、slice/map/struct、函数与错误处理，最后组装出一个完整的命令行工具。
 - **[02 核心路径](./02-language-core/chapter-01-methods-interfaces.md)**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel；共享变量与 sync 包；Context；模块与依赖管理；测试；标准库实战。
-- **03 进阶路径（规划中）**：GMP 调度器；垃圾回收与内存分配；内存模型；接口与反射的底层实现；性能剖析；设计哲学与惯用法。
-- **参考手册**：[常见陷阱速查](./reference/common-pitfalls.md)；工具链速查规划中。
+- **[03 进阶路径](./03-advanced/chapter-01-gmp-scheduler.md)**：GMP 调度器；垃圾回收与内存分配；内存模型；接口与反射的底层实现；性能剖析；设计哲学与惯用法。
+- **参考手册**：[常见陷阱速查](./reference/common-pitfalls.md)、[工具链速查](./reference/toolchain.md)。
 
 ## 入口 A：按学习顺序读
 
@@ -21,6 +21,7 @@
 4. 读[函数与错误处理](./01-getting-started/chapter-05-functions-errors.md)，从第一行代码起就按 Go 的约定处理错误。
 5. 用[入门收尾项目](./01-getting-started/chapter-06-first-cli.md)把前面的知识组装成一个完整工具。
 6. 沿 02 核心路径继续：[方法、接口与类型系统](./02-language-core/chapter-01-methods-interfaces.md) → [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) → [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) → [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md) → [共享变量与 sync 包](./02-language-core/chapter-05-shared-variables-sync.md) → [Context](./02-language-core/chapter-06-context.md) → [模块与依赖管理](./02-language-core/chapter-07-modules.md) → [测试](./02-language-core/chapter-08-testing.md) → [标准库实战](./02-language-core/chapter-09-stdlib.md)。
+7. 需要理解运行时机制时沿 03 进阶路径读：[GMP 调度器](./03-advanced/chapter-01-gmp-scheduler.md) → [垃圾回收与内存分配](./03-advanced/chapter-02-gc-memory.md) → [内存模型](./03-advanced/chapter-03-memory-model.md) → [接口与反射的底层实现](./03-advanced/chapter-04-interface-reflection.md) → [性能剖析](./03-advanced/chapter-05-profiling.md) → [设计哲学](./03-advanced/chapter-06-design-philosophy.md)。
 
 ## 入口 B：按问题查找
 
@@ -43,6 +44,13 @@
 | 依赖拉不下来、go.sum 报错、本地模块怎么联调 | [模块与依赖管理](./02-language-core/chapter-07-modules.md) |
 | 想给代码写测试、看覆盖率、测性能 | [测试](./02-language-core/chapter-08-testing.md) |
 | 文件/JSON/HTTP/时间/日志的惯用写法 | [标准库实战](./02-language-core/chapter-09-stdlib.md) |
+| 想搞懂 goroutine 怎么调度、为什么 CPU 跑不满 | [GMP 调度器](./03-advanced/chapter-01-gmp-scheduler.md) |
+| 想搞懂 GC 什么时候跑、怎么调 GOGC、排查内存泄漏 | [垃圾回收与内存分配](./03-advanced/chapter-02-gc-memory.md) |
+| 想搞懂什么算数据竞争、race detector 为什么有时查不出 | [内存模型](./03-advanced/chapter-03-memory-model.md) |
+| 想搞懂接口值的内存结构、反射与 struct tag 的原理 | [接口与反射的底层实现](./03-advanced/chapter-04-interface-reflection.md) |
+| 程序慢、内存涨，想用 pprof 定位 | [性能剖析与优化](./03-advanced/chapter-05-profiling.md) |
+| 想理解 Go 为什么没有异常/继承/三元运算符 | [设计哲学与惯用法](./03-advanced/chapter-06-design-philosophy.md) |
+| 查 go 命令、环境变量、调试工具的用法 | [工具链速查](./reference/toolchain.md) |
 | 踩了坑想查「这是不是已知问题」 | [常见陷阱速查](./reference/common-pitfalls.md) |
 
 ## 内容边界
