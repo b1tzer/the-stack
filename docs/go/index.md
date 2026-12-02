@@ -7,7 +7,7 @@
 ## 内容地图
 
 - **[01 入门路径](./01-getting-started/chapter-01-why-go.md)**：Go 要解决的问题与学习地图、环境安装与第一个程序、语法骨架、slice/map/struct、函数与错误处理，最后组装出一个完整的命令行工具。
-- **02 核心路径（规划中）**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel；共享变量与 sync 包；Context；模块与依赖管理；测试；标准库实战。
+- **[02 核心路径](./02-language-core/chapter-01-methods-interfaces.md)**：方法、接口与类型系统；slice/map 底层行为；错误处理惯用法；goroutine 与 channel。共享变量与 sync 包、Context、模块与依赖管理、测试、标准库实战规划中。
 - **03 进阶路径（规划中）**：GMP 调度器；垃圾回收与内存分配；内存模型；接口与反射的底层实现；性能剖析；设计哲学与惯用法。
 - **参考手册（规划中）**：常见陷阱速查、工具链速查。
 
@@ -20,6 +20,7 @@
 3. 沿[语法骨架](./01-getting-started/chapter-03-language-basics.md)与[复合类型](./01-getting-started/chapter-04-composite-types.md)读完，掌握组织数据的基本方式。
 4. 读[函数与错误处理](./01-getting-started/chapter-05-functions-errors.md)，从第一行代码起就按 Go 的约定处理错误。
 5. 用[入门收尾项目](./01-getting-started/chapter-06-first-cli.md)把前面的知识组装成一个完整工具。
+6. 沿 02 核心路径继续：[方法、接口与类型系统](./02-language-core/chapter-01-methods-interfaces.md) → [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) → [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) → [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md)。
 
 ## 入口 B：按问题查找
 
@@ -33,6 +34,10 @@
 | slice 改一个元素另一个也跟着变、map 写入 panic | [复合类型](./01-getting-started/chapter-04-composite-types.md) |
 | 函数怎么返回错误、`if err != nil` 是什么意思 | [函数与错误处理](./01-getting-started/chapter-05-functions-errors.md) |
 | 怎么把零散的语法组装成能用的工具 | [入门收尾项目](./01-getting-started/chapter-06-first-cli.md) |
+| 值接收者和指针接收者怎么选、接口判断 `== nil` 失灵 | [方法、接口与类型系统](./02-language-core/chapter-01-methods-interfaces.md) |
+| `append` 改了「别人的」数据、大数组被小切片拖住 | [slice 与 map 的底层行为](./02-language-core/chapter-02-slice-map-internals.md) |
+| `errors.Is` 判断失效、panic 和 error 怎么选 | [错误处理惯用法](./02-language-core/chapter-03-error-handling.md) |
+| 想并发加速程序、channel 关闭报 panic、goroutine 停不下来 | [goroutine 与 channel](./02-language-core/chapter-04-goroutines-channels.md) |
 
 ## 内容边界
 

@@ -402,6 +402,16 @@ gtag('config', 'G-ZV6SVQFCWW');`],
             { text: '入门收尾项目：HTTP 状态检查工具', link: '/go/01-getting-started/chapter-06-first-cli' },
           ],
         },
+        {
+          text: '核心路径',
+          collapsed: false,
+          items: [
+            { text: '方法、接口与类型系统', link: '/go/02-language-core/chapter-01-methods-interfaces' },
+            { text: 'slice 与 map 的底层行为', link: '/go/02-language-core/chapter-02-slice-map-internals' },
+            { text: '错误处理惯用法', link: '/go/02-language-core/chapter-03-error-handling' },
+            { text: 'goroutine 与 channel', link: '/go/02-language-core/chapter-04-goroutines-channels' },
+          ],
+        },
       ],
       '/scenarios/': [
         {
